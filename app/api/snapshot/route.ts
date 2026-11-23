@@ -1,7 +1,10 @@
 
 import { NextResponse } from "next/server";
 import { neon } from "@neondatabase/serverless";
-import { CURRENT_COMPETITION } from "../../competition";
+import {
+  CURRENT_COMPETITION,
+  getCompetitionStart,
+} from "../../competition";
 export const runtime = "nodejs";
 
 export async function POST(request: Request) {
@@ -43,7 +46,7 @@ if (Date.now() >= new Date(end).getTime()) {
     const url = new URL(
       "https://packdraw.com/api/v1/affiliates/leaderboard"
     );
-    url.searchParams.set("after", "10-11-2026");
+    url.searchParams.set("after", getCompetitionStart());
     url.searchParams.set("apiKey", apiKey);
 
     const response = await fetch(url, {

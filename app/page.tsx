@@ -89,18 +89,9 @@ useEffect(() => {
   fetchHistory();
 }, []);
 
-  const prizes = [
-  "$4,000",
-  "$2,500",
-  "$1,200",
-  "$800",
-  "$500",
-  "$300",
-  "$250",
-  "$200",
-  "$150",
-  "$100",
-];
+  const prizes = CURRENT_COMPETITION.prizes.map(
+  (prize) => `$${prize.toLocaleString("en-US")}`
+);
   const podium = [players[1], players[0], players[2]].filter(Boolean);
   const rest = players.slice(3);
 
@@ -173,9 +164,21 @@ useEffect(() => {
         </motion.div>
 
         <div className="grid md:grid-cols-3 gap-5 mb-10">
-          <StatCard icon={<Trophy size={38} />} label="Prize Pool" value="$10,000" />
-          <StatCard icon={<Timer size={38} />} label="Ends In" value={timeLeft} />
-          <StatCard icon={<Crown size={38} />} label="Top Prize" value="$4,000" />
+          <StatCard
+  icon={<Trophy size={38} />}
+  label="Prize Pool"
+  value={`$${CURRENT_COMPETITION.prizePool.toLocaleString("en-US")}`}
+/>
+<StatCard
+  icon={<Timer size={38} />}
+  label="Ends In"
+  value={timeLeft}
+/>
+<StatCard
+  icon={<Crown size={38} />}
+  label="Top Prize"
+  value={`$${CURRENT_COMPETITION.prizes[0].toLocaleString("en-US")}`}
+/>
         </div>
 
         <div className="grid md:grid-cols-3 gap-6 mb-10 items-end">
